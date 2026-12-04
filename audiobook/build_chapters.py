@@ -128,7 +128,8 @@ def analyze(name):
             cur_page = p
             cur_para = join_lines(cur_para, t)
             i += 1
-        flush()
+        # 段落跨页继续。新段只由缩进、标题或小节触发，不在换页处截断。
+    flush()
     return events
 
 
