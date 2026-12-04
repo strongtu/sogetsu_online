@@ -1,1 +1,9 @@
 /dist/
+
+__pycache__/
+*.py[cod]
+
+# audiobook 中间文件：work/ 含版面抽取、章节缓存和分块音频；日志与空的旧输出目录
+/audiobook/work/
+/audiobook/*.log
+/audiobook/output/
