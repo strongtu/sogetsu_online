@@ -4,14 +4,6 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
-"$ROOT/build.sh"
-
-REMOTE="${DEPLOY_REMOTE:-ubuntu@sogetsu.online}"
-REMOTE_PATH="${DEPLOY_PATH:-~/cdn}"
-
-echo "Deploying dist/ -> ${REMOTE}:${REMOTE_PATH}/ ..."
-rsync -avz --progress \
-  -e ssh \
-  "${ROOT}/dist/" "${REMOTE}:${REMOTE_PATH}/"
-
-echo "Done."
+echo "deploying..."
+rsync -avz --chmod=755 --chown=lighthouse:lighthouse \
+  "${ROOT}/site/" "ubuntu@sogetsu.online:~/cdn/"
